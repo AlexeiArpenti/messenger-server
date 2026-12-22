@@ -96,7 +96,7 @@ public class GlobalExceptionHandler {
 
         if ("username".equals(field)) {
             if ("Size".equals(code)) {
-                return "Имя пользователя должно содержать от 3 до 50 символов.";
+                return "Имя пользователя должно содержать от 3 символов.";
             }
             return "Введите имя пользователя.";
         }
@@ -110,7 +110,7 @@ public class GlobalExceptionHandler {
 
         if ("password".equals(field)) {
             if ("Size".equals(code)) {
-                return "Пароль должен содержать от 8 до 100 символов.";
+                return "Пароль должен содержать от 8 символов";
             }
             return "Введите пароль.";
         }
