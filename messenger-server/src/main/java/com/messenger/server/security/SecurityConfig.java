@@ -11,7 +11,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
@@ -25,8 +24,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
-            JwtService jwtService,
-            ObjectMapper objectMapper
+            JwtService jwtService
     ) throws Exception {
 
         JwtAuthenticationFilter jwtFilter =
@@ -53,29 +51,23 @@ public class SecurityConfig {
 
                 .exceptionHandling(exception -> exception
 
-                        // Пользователь не авторизован: 401
-                        .authenticationEntryPoint((request, response, authException) -> {
+                        .authenticationEntryPoint((request, response, authException) ->
+                                writeError(
+                                        response,
+                                        HttpStatus.UNAUTHORIZED,
+                                        "Сессия завершилась или вы не авторизованы. Войдите в аккаунт снова.",
+                                        request.getRequestURI()
+                                )
+                        )
 
-                            writeError(
-                                    response,
-                                    objectMapper,
-                                    HttpStatus.UNAUTHORIZED,
-                                    "Сессия завершилась или вы не авторизованы. Войдите в аккаунт снова.",
-                                    request.getRequestURI()
-                            );
-                        })
-
-                        // Недостаточно прав: 403
-                        .accessDeniedHandler((request, response, accessDeniedException) -> {
-
-                            writeError(
-                                    response,
-                                    objectMapper,
-                                    HttpStatus.FORBIDDEN,
-                                    "У вас недостаточно прав для выполнения этого действия.",
-                                    request.getRequestURI()
-                            );
-                        })
+                        .accessDeniedHandler((request, response, accessDeniedException) ->
+                                writeError(
+                                        response,
+                                        HttpStatus.FORBIDDEN,
+                                        "У вас недостаточно прав для выполнения этого действия.",
+                                        request.getRequestURI()
+                                )
+                        )
                 )
 
                 .addFilterBefore(
@@ -88,7 +80,6 @@ public class SecurityConfig {
 
     private static void writeError(
             HttpServletResponse response,
-            ObjectMapper objectMapper,
             HttpStatus status,
             String message,
             String path
@@ -105,6 +96,6 @@ public class SecurityConfig {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding("UTF-8");
 
-        objectMapper.writeValue(response.getOutputStream(), error);
+        new ObjectMapper().writeValue(response.getOutputStream(), error);
     }
 }
