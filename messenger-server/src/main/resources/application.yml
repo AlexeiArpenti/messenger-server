@@ -1,15 +1,15 @@
-
 server:
-  port: 8080
+  address: 0.0.0.0
+  port: ${PORT:8080}
 
 spring:
   application:
     name: messenger-server
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/messenger_db
-    username: postgres
-    password: Katakuhika337
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/messenger_db}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:Katakuhika337}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -33,4 +33,4 @@ jwt:
 
 messenger:
   storage:
-    upload-dir: uploads
+    upload-dir: ${MESSENGER_STORAGE_UPLOAD_DIR:uploads}
