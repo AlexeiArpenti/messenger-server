@@ -1,0 +1,11 @@
+POST http://localhost:8080/api/chats/1/messages/5/attachments
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbGV4IiwiaWF0IjoxNzk3Njg4Mjk1LCJleHAiOjE3OTc3NzQ2OTV9.O25PvvuWPeNRHYaiIeGOU43Li_bUm4HEXQjIrd8kv2I
+Content-Type: application/json
+
+body
+{
+    "fileName": "example.txt",
+    "fileType": "text/plain",
+    "fileSize": 1024,
+    "fileContent": "SGVsbG8sIHRoaXMgaXMgYSB0ZXN0IGZpbGUu"
+}
