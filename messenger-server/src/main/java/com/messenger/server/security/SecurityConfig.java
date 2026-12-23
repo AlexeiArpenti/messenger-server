@@ -96,6 +96,8 @@ public class SecurityConfig {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding("UTF-8");
 
-        new ObjectMapper().writeValue(response.getOutputStream(), error);
+        new ObjectMapper()
+                .findAndRegisterModules()
+                .writeValue(response.getOutputStream(), error);
     }
 }
